@@ -81,27 +81,6 @@ require('lazy').setup({
         opts = { user_default_options = { css_fn = true, mode = 'background' } },
     },
     {
-        'christoomey/vim-tmux-navigator',
-        cmd = {
-            'TmuxNavigateLeft',
-            'TmuxNavigateDown',
-            'TmuxNavigateUp',
-            'TmuxNavigateRight',
-            'TmuxNavigatePrevious',
-        },
-        keys = {
-            { '<c-h>', '<cmd><C-U>TmuxNavigateLeft<cr>' },
-            { '<c-j>', '<cmd><C-U>TmuxNavigateDown<cr>' },
-            { '<c-k>', '<cmd><C-U>TmuxNavigateUp<cr>' },
-            { '<c-l>', '<cmd><C-U>TmuxNavigateRight<cr>' },
-            { '<c-\\>', '<cmd><C-U>TmuxNavigatePrevious<cr>' },
-        },
-        init = function()
-            -- when leaving vim, will :update
-            vim.g.tmux_navigator_save_on_switch = 2
-        end,
-    },
-    {
         'gabrielelana/vim-markdown',
         ft = { 'markdown' },
         init = function() g.markdown_mapping_switch_status = '<space>,' end,
