@@ -384,7 +384,6 @@ if not vim.fn.exists ':TmuxNavigatePrevious' then
     end
 end
 
-opt.scrolloff = 4
 opt.sidescrolloff = 8
 opt.sidescroll = 1
 
