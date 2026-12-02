@@ -1,7 +1,5 @@
 # I don't often use bash, but there are a few settings I'd like to be able to consistently use when I do
 
-set -uo pipefail
-
 HISTCONTROL='ignoreboth'
 HISTFILESIZE=4096
 HISTTIMEFORMAT=''
