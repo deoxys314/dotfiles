@@ -14,6 +14,7 @@ local max_backwards_look = 50
 vim.cmd.let [==[pyindent_nested_paren="&sw*2"]==]
 vim.cmd.let [==[pyindent_open_paren="&sw*2"]==]
 
+-- Intentionally global so it can be referenced via v:lua.google_python_indent in indentexpr
 google_python_indent = function(line_number)
     vim.fn.cursor(line_number, 1)
     local par_line, par_col = vim.fn.searchpairpos([==[(\|{\|\[]==], '', [==[)\|}\|\]]==], 'bW',
