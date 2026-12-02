@@ -306,7 +306,7 @@ require('lazy').setup({
             ['<leader>i'] = {
                 function(plugin)
                     require'lazy.util'.notify(vim.inspect(plugin),
-                                              { title = 'Inspect ' .. plugin.name, lang = lua })
+                                              { title = 'Inspect ' .. plugin.name, lang = 'lua' })
                 end,
                 desc = 'Inspect Plugin',
             },
@@ -437,7 +437,7 @@ if vim.fn.executable('rg') then
 elseif vim.fn.executable('grep') then
     opt.grepprg = 'grep -Rn -- $*'
 else
-    opt.grepprg = internal
+    opt.grepprg = 'internal'
 end
 
 vim.cmd([[command! -nargs=+ -bar Grep silent! grep! <args> | cwindow | redraw!]])
