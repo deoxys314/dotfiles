@@ -478,10 +478,8 @@ vim.keymap.set('n', '<C-W>z', function()
     end
 end, { noremap = true, desc = 'Zoom into tmux windows (if possible)' })
 
-vim.api.nvim_create_user_command('RemoveNonbreakingSpaces', function(opts)
-    local args = opt.args
-    vim.cmd([[:%s/ //g]])
-end, {
+vim.api.nvim_create_user_command('RemoveNonbreakingSpaces', function() vim.cmd([[:%s/ //g]]) end,
+                                 {
     bang = false,
     bar = false,
     desc = 'Removes non-breaking spaces from the current buffer',
