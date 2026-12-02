@@ -221,30 +221,6 @@ require('lazy').setup({
         keys = { { '<leader>zx', function() require'hexinspector'.open() end, desc = 'Hex Editor' } },
         opts = { bytes_per_line = 32, max_undo = 256, max_memory_file = 64 * 1024 * 1024 },
     },
-    {
-        'preservim/tagbar',
-        init = function()
-            g.tagbar_position = 'topleft vertical'
-            g.tagbar_zoomwidth = 0
-            g.tagbar_autofocus = 1
-            g.tagbar_sort = 0
-            g.tagbar_compact = 1
-            g.tagbar_indent = 1
-            g.tagbar_show_dat_type = 1
-            g.tagbar_show_visibility = 1
-            g.tagbar_show_tag_linenumbers = 1
-            g.tagbar_show_tag_count = 1
-            g.tagbar_autoshowtag = 1
-
-            vim.keymap.set('n', '<F8>', ':TagbarToggle<CR>',
-                           { silent = true, noremap = true, desc = 'Toggle Tagbar.' })
-            vim.keymap.set('n', 'TT', ':TagbarToggle<CR>',
-                           { silent = true, noremap = true, desc = 'Toggle Tagbar.' })
-        end,
-        enabled = is_executable('ctags'),
-        lazy = true,
-        keys = { '<F8>', 'TT' },
-    },
     { 'prichrd/netrw.nvim', opts = {}, dependencies = { 'nvim-tree/nvim-web-devicons' } },
     {
         'rhysd/git-messenger.vim',
@@ -266,7 +242,6 @@ require('lazy').setup({
         -- known good commit
         -- commit = 'e01f683',
     },
-    { 'rust-lang/rust.vim', ft = 'rust' },
     { 'tpope/vim-apathy' },
     { 'tpope/vim-characterize', keys = { 'ga' }, cmd = { 'Characterize' } },
     {
