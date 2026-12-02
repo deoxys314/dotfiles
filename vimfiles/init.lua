@@ -188,6 +188,7 @@ require('lazy').setup({
     },
     {
         'Malick-Tammal/chroma.nvim',
+        version = '*',
         opts = {
             theme = 'default-dark',
             transparancy = false,
@@ -242,10 +243,11 @@ require('lazy').setup({
     },
     {
         'rktjmp/playtime.nvim',
+        version = '*',
         opts = { fps = 60 },
         enabled = function() return (vim.fn.has 'nvim-0.10.0' == 1) end,
         cmd = { 'Playtime' },
-        -- known good commit, this repo has no tags or versions supplied at this time
+        -- known good commit
         -- commit = 'e01f683',
     },
     { 'rust-lang/rust.vim', ft = 'rust' },
