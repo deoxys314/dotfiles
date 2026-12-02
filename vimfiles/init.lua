@@ -353,7 +353,6 @@ opt.listchars = {
 
 -- Display
 opt.number = true
-vim.cmd('syntax on')
 
 opt.showcmd = true
 
