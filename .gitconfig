@@ -1,3 +1,6 @@
+# [user] name and email are intentionally omitted; set per-machine via
+# ~/.gitconfig.local or environment variables.
+
 [alias]
 	dt = difftool
 	st = status
