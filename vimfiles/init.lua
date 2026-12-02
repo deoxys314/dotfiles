@@ -151,11 +151,11 @@ require('lazy').setup({
                 lualine_b = { 'branch', 'diff' },
                 lualine_c = {
                     function()
-                        local fn = vim.fn
                         if opt.buftype == 'terminal' then
-                            return fn.expand('%:t')
+                            return vim.fn.expand('%:t')
                         else
-                            return fn.pathshorten(fn.fnamemodify(fn.expand('%:p'), ':~:.')) ..
+                            return vim.fn.pathshorten(
+                                       vim.fn.fnamemodify(vim.fn.expand('%:p'), ':~:.')) ..
                                        '%h%m%r'
                         end
                     end,
@@ -183,6 +183,22 @@ require('lazy').setup({
                     'selectioncount',
                 },
                 lualine_z = { '%l/%L:%c %p%%' },
+            },
+            inactive_sections = {
+                lualine_a = {},
+                lualine_b = {},
+                lualine_c = {
+                    'branch',
+                    { 'diff', colored = false },
+                    function()
+                        return
+                            vim.fn.pathshorten(vim.fn.fnamemodify(vim.fn.expand('%:p'), ':~:.')) ..
+                                '%h%m%r'
+                    end,
+                },
+                lualine_x = { '%l/%L:%c %p%%' },
+                lualine_y = {},
+                lualine_z = {},
             },
         },
     },
