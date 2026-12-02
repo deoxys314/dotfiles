@@ -166,13 +166,13 @@ end
 set --local npmrc_file "$HOME/.config/npmrc"
 if test -e "$npmrc_file"
 	set --local npmrc (cat "$npmrc_file")
-	if not string match --quiet --entire 'send-metrics="' "$npmrc"
+	if not string match --quiet --entire 'send-metrics=' "$npmrc"
 		echo 'send-metrics=false' >> "$npmrc_file"
 	end
-	if not string match --quiet --entire 'fund="' "$npmrc"
+	if not string match --quiet --entire 'fund=' "$npmrc"
 		echo 'fund=false' >> "$npmrc_file"
 	end
-	if not string match --quiet --entire 'cache="' "$npmrc"
+	if not string match --quiet --entire 'cache=' "$npmrc"
 		echo 'cache=~/.cache/npm' >> "$npmrc_file"
 	end
 end
