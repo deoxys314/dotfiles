@@ -543,6 +543,13 @@ end, {
     nargs = 1,
 })
 
+vim.api.nvim_create_user_command('Marks', function() require'marks'.show() end, {
+    desc = 'Show marks in a floating window; <CR> jumps to a mark',
+})
+
+vim.keymap.set('n', '<leader>m', function() require'marks'.show() end,
+               { desc = 'Show marks in floating window.' })
+
 local function backup_plugins()
     local lockfile_path = vim.fn.stdpath('config') .. '/lazy-lock.json'
     local backup_directory = os.getenv('LOCAL_BACKUP_LOCATION') or (USER_HOME .. '/.backup')
