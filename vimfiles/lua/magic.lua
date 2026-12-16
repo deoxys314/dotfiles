@@ -29,7 +29,8 @@ end
 
 -- magic(iter, state, control) wraps a generic-for style iterator, so
 -- magic(ipairs(t)) and magic(pairs(t)) work. Only the first returned value of
--- each step is yielded.
+-- each step is yielded, which is the key or index for ipairs/pairs. Use
+-- magic.values(t) to get the values instead.
 setmetatable(magic, {
     __call = function(_, iter, state, control)
         local ctrl = control
@@ -205,6 +206,16 @@ function magic.always_iterable(obj)
             return obj
         end, 'Iterable', obj)
     end
+end
+
+-- yields t[1], t[2], ... in order until the first nil (like ipairs, without
+-- the index)
+function magic.values(t)
+    local i = 0
+    return make_iter(function()
+        i = i + 1
+        return t[i]
+    end, 'Values', t)
 end
 
 -- yields start, start + step, ... (infinite)
