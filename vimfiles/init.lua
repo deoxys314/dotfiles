@@ -99,6 +99,7 @@ require('lazy').setup({
     },
     {
         'neovim/nvim-lspconfig',
+        version = '^2.13.0',
         config = function()
             vim.lsp.enable { 'clangd', 'pylsp' }
             vim.keymap.set('n', 'grd', vim.lsp.buf.definition,
