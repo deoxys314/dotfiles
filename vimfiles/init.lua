@@ -499,6 +499,28 @@ opt.mouse = 'a'
 vim.keymap.set('i', [[\md]], [[<Char-0x200a><Char-0x2014><Char-0x200a>]],
                { desc = 'Insert em dash with hair spaces.' })
 
+vim.api.nvim_create_user_command('FormatJSON', function(opts)
+    local indent = tostring(2)
+    local exe = 'python -m json.tool '
+    if opts.bang then
+        exe = exe .. '--compact'
+    else
+        exe = exe .. '--indent ' .. indent
+    end
+    if is_executable 'jq' then
+        exe = 'jq '
+        if opts.bang then
+            exe = exe .. '--compact-output'
+        else
+            exe = exe .. '--indent ' .. indent
+        end
+    end
+
+    local cmd = [[%!]] .. exe
+    print('Executing ' .. cmd)
+    vim.cmd(cmd)
+end, { bang = true, bar = true, desc = 'Format a JSON buffer in-place', nargs = 0 })
+
 vim.api.nvim_create_user_command('LPP', function(opts)
     local args = opts.args
     if args == nil then return end
